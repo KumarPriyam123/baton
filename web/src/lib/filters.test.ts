@@ -35,6 +35,17 @@ describe("URL <-> filters", () => {
     expect(parsed).toEqual({ status: ["blocked"], priority: [1], type: [], sort: "priority" });
   });
 
+  it("ignores blank priority parameters without narrowing the queue to P0", () => {
+    expect(roundTrip("priority")).toBe("");
+    expect(roundTrip("team=PAY&priority=&priority=%20&priority=2")).toBe("team=PAY&priority=2");
+  });
+
+  it("keeps explicit P0 and drops non-decimal priority values", () => {
+    expect(roundTrip("priority=0x1&priority=2e0&priority=0&priority=3")).toBe(
+      "priority=0&priority=3",
+    );
+  });
+
   it("normalises team case, de-duplicates and orders repeated values", () => {
     expect(roundTrip("team=pay&priority=2&priority=0&priority=2&status=blocked&status=new")).toBe(
       "team=PAY&status=new&status=blocked&priority=0&priority=2",
