@@ -57,7 +57,7 @@ const fields = {
     .regex(/^[A-Za-z]{2,5}$/)
     .transform((v) => v.toUpperCase()),
   status: z.enum(STATUSES),
-  priority: z.coerce.number().int().min(0).max(3),
+  priority: z.enum(["0", "1", "2", "3"]).transform(Number),
   type: z.enum(TYPES),
   assignee: z.union([z.literal("me"), z.literal("none"), uuid]),
   requester: z.union([z.literal("me"), uuid]),
